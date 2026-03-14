@@ -1,26 +1,25 @@
 import sys
 import os
 
-# This adds the 'src' directory to the path automatically so you don't have to set it in the terminal
-sys.path.append(os.path.join(os.path.dirname(_file_), '.'))
+# Ensure the src directory is in the path so imports work perfectly
+sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from scraper.crawler import run_crawler
 from scraper.exporters import export_data
 
 def main():
     target_url = "https://webscraper.io/test-sites/e-commerce/static"
-    print("--- Scraper Starting ---") # If you don't see this, the function isn't running
+    print("Initializing scraper...")
     
     products = run_crawler(target_url)
     
     if not products:
-        print("Warning: No products were found. Check your selectors in crawler.py.")
-    else:
-        print(f"Success! Found {len(products)} products.")
-        export_data(products)
-    
-    print("--- Scraper Finished ---")
+        print("No products were found. Check your crawler logic!")
+        return
+        
+    print(f"Crawling finished. Found {len(products)} total items (including potential duplicates).")
+    export_data(products)
+    print("Check the /data folder for your output files.")
 
-# CRITICAL: This is the trigger that actually runs the code
-if _name_ == "_main_":
+if __name__ == "__main__":
     main()
